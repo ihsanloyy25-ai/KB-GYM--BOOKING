@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FITNESS CLUB | Direct Booking</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    background: #000000;
+    color: white;
+}
+
+.container {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #171717;
+    border: 1px solid #facc15;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(250,204,21,0.12);
+}
+
+.logo {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #facc15;
+    letter-spacing: 4px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #facc15;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #292929;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #facc15;
+}
+
+button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 16px;
+    background: #facc15;
+    color: black;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">FITNESS CLUB</div>
+
+<h1>BOOK YOUR SESSION</h1>
+
+<p class="subtitle">
+Start your fitness journey with us!
+</p>
+
+<form id="bookingForm">
+
+<label>Full Name</label>
+<input type="text" id="name"
+placeholder="Enter your full name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone"
+placeholder="Enter phone number" required>
+
+<label>Email Address</label>
+<input type="email" id="email"
+placeholder="Enter your email" required>
+
+<label>Select Booking Package</label>
+<select id="package" required>
+<option value="">Select Package</option>
+<option value="Walk-in">Walk-in</option>
+<option value="Monthly Membership">
+Monthly Membership
+</option>
+</select>
+
+<label>Booking Date</label>
+<input type="date" id="date" required>
+
+<label>Visit Time</label>
+<input type="time" id="time" required>
+
+<label>Additional Message</label>
+<textarea id="message" rows="4"
+placeholder="Write your message here..."></textarea>
+
+<button type="submit">
+CONFIRM BOOKING
+</button>
+
+</form>
+
+<div class="footer">
+© 2026 FITNESS CLUB. ALL RIGHTS RESERVED.
+</div>
+
+</div>
+
+<script>
+
+// GYM WHATSAPP NUMBER
+const gymWhatsApp = "60189064515";
+
+// SET MINIMUM BOOKING DATE
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// BOOKING FORM
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const packageType = document.getElementById("package").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const message = document.getElementById("message").value;
+
+    const bookingMessage = `
+*NEW GYM BOOKING*
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+
+Booking Package: ${packageType}
+Date: ${date}
+Time: ${time}
+
+Additional Message:
+${message}
+
+Thank you!
+    `;
+
+    const whatsappURL =
+    "https://wa.me/" + gymWhatsApp +
+    "?text=" + encodeURIComponent(bookingMessage);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
